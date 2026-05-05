@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ctteg33uy7l7k"]
+
+[ext_resource type="Script" uid="uid://is1xu5l1hymr" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://14jvkky36pca" path="res://icon.svg" id="2_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(3295, 26)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0xm2m"]
+radius = 128.0
+height = 256.0
+
+[node name="main" type="Node2D" unique_id=1156838399]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1713014670]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=964927745]
+position = Vector2(51, 578)
+shape = SubResource("RectangleShape2D_7dm0k")
+debug_color = Color(0.9868743, 0.052901648, 0.2636141, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=768458566]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=126396274]
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1267242241]
+shape = SubResource("CapsuleShape2D_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2046084789]
+position = Vector2(11, -4)
+texture = ExtResource("2_0xm2m")
